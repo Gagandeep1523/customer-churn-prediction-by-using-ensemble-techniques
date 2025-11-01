@@ -1,0 +1,123 @@
+# 📦 Customer Churn Prediction
+
+This project predicts **customer churn** using machine learning.  
+It includes data preprocessing, Exploratory Data Analysis (EDA), model training, evaluation, and an interactive **Streamlit web app** for real-time predictions.
+
+---
+
+## 📁 Project Structure
+customer_churn_project/
+├── data/
+│   └── customer_churn.csv            # Dataset (~60,000 rows)
+├── models/
+│   ├── best_lr.pkl                   # baseline Logistic Regression
+│  
+│   ├── best_svm.pkl                  # baseline SVM
+│   
+│   └── ensemble_tuned.pkl            # Voting Classifier (LR + SVM)
+├── app.py                            # Streamlit application (EDA + prediction)
+
+---
+
+## 🛠 Libraries / Requirements
+
+This project uses the following Python libraries:
+
+- `pandas`
+- `numpy`
+- `matplotlib`
+- `seaborn`
+- `scikit-learn`
+- `streamlit`
+
+
+pip install pandas numpy matplotlib seaborn scikit-learn streamlit
+
+--------
+---
+
+## 📊 Dataset Overview
+
+- **Rows:** ~60,000  
+- **Columns:** Mixed numerical and categorical features
+
+### Key Columns
+| Category     | Features |
+|--------------|----------|
+| Numerical    | `Age`, `Tenure`, `Usage Frequency`, `Support Calls`, `Payment Delay`, `Total Spend`, `Last Interaction` |
+| Categorical  | `Gender`, `Subscription Type`, `Contract Length` |
+| Target       | `Churn` (0 = Not Churn, 1 = Churn) |
+
+---
+
+## 🔍 Exploratory Data Analysis (EDA)
+
+EDA is fully integrated **inside the Streamlit app**:
+
+- Visualize churn rate by tenure groups  
+- Distribution of payment delays  
+- Subscription type patterns  
+
+
+Users can interactively explore **customer behavior trends** directly in the app.
+
+---
+
+## ⚙️ Data Preprocessing
+
+| Step | Technique |
+|------|-----------|
+| Encode categorical | **LabelEncoder** |
+| Scale numerical features | **MinMaxScaler** |
+| Train-Test split | 80/20 |
+
+---
+
+## 🤖 Machine Learning Models
+
+Trained and evaluated:
+
+| Model Name              | Type      |
+|------------------------|-----------|
+| Logistic Regression    | Baseline + Tuned |
+| SVM                    | Baseline + Tuned |
+| Voting Classifier      | LR + SVM |
+
+---
+
+## ✅ Model Performance
+
+### Voting Classifier (Baseline LR + SVM)
+**Accuracy:** 0.9069  
+
+### SVM (Tuned)
+**Best Params:** `{'C': 10, 'gamma': 'scale', 'kernel': 'rbf'}`  
+**Accuracy:** 0.9429 ✅ Best
+
+### SVM (Baseline)
+**Accuracy:** 0.9238  
+
+### Logistic Regression (Tuned)
+**Best Params:** `{'C': 0.1, 'solver': 'lbfgs'}`  
+**Accuracy:** 0.8259  
+
+### Logistic Regression (Baseline)
+**Accuracy:** 0.8257  
+
+> 🔎 **Best performing model:** Tuned SVM (Accuracy ≈ 94%)
+
+---
+
+## 🖥 Streamlit Web App
+
+The `pred.py` allows users to:
+
+- Explore EDA interactively  
+- Input customer attributes  
+- Predict churn probability  
+- Compare predictions from multiple models  
+- Visualize model outputs with success/error indicators  
+
+Run locally:
+```bash
+streamlit run pred.py
